@@ -17,32 +17,48 @@
 
 ## 📁 目录结构
 
+### 入库的源码与文档（GitHub 可见）
+
 ```
 china-ecommerce-analytics/
+├── README.md                  # 项目说明（本文件）
+├── RESUME.md                  # 简历项目描述（中英双语）
+├── AI_ASSISTANCE.md           # AI 协助声明
+├── requirements.txt           # Python 依赖
 ├── data/
-│   ├── raw/                  # 原始订单 CSV（不入库，见 DATA_SOURCES.md）
-│   ├── processed/            # 清洗后的订单级、客户级宽表
-│   └── DATA_SOURCES.md       # 数据来源、字段与清洗口径
+│   └── DATA_SOURCES.md        # 数据来源、字段与清洗口径
 ├── notebooks/
 │   └── 01_电商分析全流程演示.ipynb
 ├── src/
 │   ├── config.py             # 路径、随机种子、中文字体配置
 │   ├── data_prep.py          # 清洗与宽表构建
 │   ├── analysis.py           # EDA、RFM、同期群、退货分析与图表
-│   ├── modeling.py           # 退货风险预测基线模型
-│   ├── run_sql.py            # 导入 SQLite 并执行 SQL 查询
-│   └── run_all.py            # 一键跑通全流程
+│   ├── modeling.py          # 退货风险预测基线模型
+│   ├── run_sql.py           # 导入 SQLite 并执行 SQL 查询
+│   ├── run_all.py           # 一键跑通全流程
+│   └── build_notebook.py     # 生成演示 notebook
 ├── sql/
 │   └── analysis_queries.sql  # 9 条业务 SQL（KPI / RFM / 留存 / 退货率）
 ├── reports/
-│   ├── analysis_report.md     # 完整分析结论与业务建议
-│   ├── figures/               # 生成的图表
-│   └── sql_results/            # 查询结果表
-├── models/
-│   ├── metrics.json           # 模型评估指标
-│   └── feature_importance.csv # 特征重要性
-├── requirements.txt
-└── RESUME.md                  # 简历项目描述（中英双语）
+│   ├── analysis_report.md    # 完整分析结论与业务建议
+│   └── kpi_summary.json      # 核心 KPI 汇总
+└── models/
+    ├── metrics.json          # 模型评估指标
+    └── feature_importance.csv # 特征重要性
+```
+
+### 流水线生成的本地产物（运行 `python src/run_all.py` 后生成，不入库）
+
+```
+data/raw/                      # 原始订单 CSV（按 DATA_SOURCES.md 下载后放入）
+data/processed/                # 清洗后宽表：orders_enriched、customers、rfm_segments 等
+reports/figures/               # 9 张图表（PNG / SVG）：
+│                              # monthly_trend、revenue_by_platform / region / category、
+│                              # rfm_segments、cohort_retention、return_by_category / review、
+│                              # feature_importance
+reports/sql_results/           # Q1–Q9 SQL 查询结果 CSV
+reports/ecommerce.db           # SQLite 数据库
+models/test_predictions.csv    # 测试集退货概率
 ```
 
 ## 🚀 快速开始
