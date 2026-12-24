@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/raw/*.csv
+data/processed/*.csv
+reports/ecommerce.db
+reports/sql_results/*.csv
+reports/figures/*.png
+.venv/
+venv/
