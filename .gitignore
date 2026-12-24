@@ -6,5 +6,6 @@ data/processed/*.csv
 reports/ecommerce.db
 reports/sql_results/*.csv
 reports/figures/*.png
+models/test_predictions.csv
 .venv/
 venv/
